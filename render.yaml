@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: deal1k
+    runtime: python
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: gunicorn deal1k_project.wsgi:application
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: 4
+      - key: RESET_DEFAULT_ADMIN_PASSWORD
+        value: true

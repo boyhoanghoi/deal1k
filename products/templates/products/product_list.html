@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deal 1K - Săn deal Shopee</title>
+    <meta name="description" content="Deal 1K - Danh sách sản phẩm gọn gàng, hiển thị đẹp trên điện thoại và có tìm kiếm.">
+    <link rel="stylesheet" href="{% static 'products/css/style.css' %}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="top-card">
+            <div class="top-card__left">
+                <span class="logo-pill">Deal 1K</span>
+                <div>
+                    <h1>Deal 1K</h1>
+                    <p>Chọn sản phẩm cần mua và bấm mở Shopee ngay.</p>
+                </div>
+            </div>
+            <a href="/admin/" class="admin-btn">Admin</a>
+        </section>
+
+        <section class="search-card">
+            <form method="get" class="search-form">
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ query }}"
+                    placeholder="Tìm tên sản phẩm..."
+                    class="search-input"
+                >
+                <button type="submit" class="search-btn">Tìm</button>
+                {% if query %}
+                    <a href="/" class="clear-btn">Xóa</a>
+                {% endif %}
+            </form>
+
+            <div class="search-meta">
+                {% if query %}
+                    <span>Từ khóa: <strong>{{ query }}</strong></span>
+                    <span>{{ result_count }} kết quả</span>
+                {% else %}
+                    <span>{{ result_count }} sản phẩm</span>
+                    <span>Hiển thị 2 sản phẩm / 1 hàng</span>
+                {% endif %}
+            </div>
+        </section>
+
+        {% if products %}
+            <section class="product-grid">
+                {% for product in products %}
+                    <article class="product-card">
+                        <a href="{{ product.shopee_link }}" target="_blank" rel="noopener noreferrer" class="product-link">
+                            <div class="product-thumb-wrap">
+                                {% if product.image_url %}
+                                    <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-thumb">
+                                {% else %}
+                                    <div class="product-placeholder">
+                                        <span>DEAL</span>
+                                        <strong>1K</strong>
+                                    </div>
+                                {% endif %}
+                                <span class="product-badge">{{ product.price_note|default:'Deal 1K' }}</span>
+                            </div>
+
+                            <div class="product-body">
+                                <h3>{{ product.name }}</h3>
+                                <p class="product-note">Nhấn để mở sản phẩm trên Shopee.</p>
+                                <span class="product-cta">Mở Shopee</span>
+                            </div>
+                        </a>
+                    </article>
+                {% endfor %}
+            </section>
+        {% else %}
+            <section class="empty-card">
+                {% if query %}
+                    <h3>Không tìm thấy sản phẩm</h3>
+                    <p>Thử từ khóa khác hoặc bấm xóa để xem tất cả sản phẩm.</p>
+                    <a href="/">Xem tất cả</a>
+                {% else %}
+                    <h3>Chưa có sản phẩm nào</h3>
+                    <p>Vào trang admin để thêm sản phẩm đầu tiên.</p>
+                    <a href="/admin/">Mở admin</a>
+                {% endif %}
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>

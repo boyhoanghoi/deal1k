@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Deal 1K Admin{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'products/admin/css/deal_admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+<div class="deal-admin-brand">
+    <span class="deal-admin-brand__logo">Deal 1K</span>
+    <div>
+        <h1 id="site-name"><a href="{% url 'admin:index' %}">Quản lý sản phẩm</a></h1>
+        <p>Thêm, sửa, ẩn/hiện và sắp xếp link Shopee</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block nav-global %}
+<a class="deal-admin-view-site" href="/" target="_blank" rel="noopener">Xem trang khách</a>
+{% endblock %}
